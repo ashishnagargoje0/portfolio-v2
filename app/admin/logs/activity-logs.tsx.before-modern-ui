@@ -1,0 +1,131 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+type ActivityLog = {
+  id: string;
+  action: string;
+  details: string;
+  timestamp: string;
+};
+
+const STORAGE_KEY = "ashish-admin-activity-logs-v1";
+
+export default function AdminActivityLogs() {
+  const [logs, setLogs] = useState<ActivityLog[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const parsed: unknown = saved ? JSON.parse(saved) : [];
+
+      if (Array.isArray(parsed)) {
+        setLogs(
+          parsed.filter(
+            (item): item is ActivityLog =>
+              item !== null &&
+              typeof item === "object" &&
+              typeof item.id === "string" &&
+              typeof item.action === "string" &&
+              typeof item.details === "string" &&
+              typeof item.timestamp === "string"
+          )
+        );
+      }
+    } catch {
+      setLogs([]);
+    }
+  }, []);
+
+  const [search, setSearch] = useState("");
+  const [date, setDate] = useState("");
+
+  const filteredLogs = useMemo(() => {
+    return logs.filter((log) => {
+      const matchesSearch =
+        `${log.action} ${log.details}`
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      const matchesDate = date
+        ? log.timestamp.slice(0, 10) === date
+        : true;
+
+      return matchesSearch && matchesDate;
+    });
+  }, [logs, search, date]);
+
+  return (
+    <main className="admin-page">
+      <section className="admin-workspace-section">
+        <p className="admin-eyebrow">04 / SECURITY</p>
+        <h1>Activity Logs</h1>
+        <p>
+          Review activity recorded in this browser. Logs are stored locally
+          and are not synced between devices.
+        </p>
+
+        <div className="activity-log-filters">
+          <input
+            type="search"
+            placeholder="Search activity..."
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search activity logs"
+          />
+
+          <input
+            type="date"
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+            aria-label="Filter by date"
+          />
+        </div>
+
+        <p className="activity-log-count">
+          Showing {filteredLogs.length} of {logs.length} recorded events.
+        </p>
+
+        {filteredLogs.length === 0 ? (
+          <p>
+            No activity logs found. Events will appear here after the
+            application records them.
+          </p>
+        ) : (
+          <div className="activity-log-table-wrap">
+            <table className="activity-log-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredLogs.map((log) => (
+                  <tr key={log.id}>
+                    <td className="activity-log-date">
+                      <time dateTime={log.timestamp}>
+                        {new Date(log.timestamp).toLocaleString()}
+                      </time>
+                    </td>
+                    <td>
+                      <span className="activity-log-action">{log.action}</span>
+                    </td>
+                    <td className="activity-log-details">{log.details}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <p className="activity-log-notice">
+          Logs cannot be deleted from this page.
+        </p>
+
+        <a href="/admin">← Back to Admin Overview</a>
+      </section>
+    </main>
+  );
+}
