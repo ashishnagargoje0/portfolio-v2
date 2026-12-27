@@ -74,22 +74,7 @@ const experiences = [
     stack: ["React.js", "JavaScript", "CSS", "Responsive UI"],
     link: "https://saathibachat.in",
   },
-  {
-    role: "Software Developer",
-    company: "Seva Pathology Lab",
-    type: "Freelancer",
-    date: "Sep 2026 — Oct 2026",
-    color: "blue",
-    description:
-      "Developing pathology lab software with a focus on billing systems, billing automation and website functionality.",
-    details: [
-      "Developing software workflows for pathology lab operations and billing.",
-      "Working on pathology test records and billing automation.",
-      "Supporting website functionality and WhatsApp-based communication.",
-    ],
-    stack: ["Software Development", "Billing System", "Next.js", "React.js", "CSS"],
-    link: "https://sevapathology.com",
-  },
+
   {
     role: "Software Engineer",
     company: "Code Crushers",
