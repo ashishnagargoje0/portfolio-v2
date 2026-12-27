@@ -62,7 +62,7 @@ const experiences = [
     role: "React.js Frontend Developer",
     company: "SaathiBachat",
     type: "Freelancer",
-    date: "Dec 2025 — Mar 2026",
+    date: "Aug 2025 — Present",
     color: "green",
     description:
       "Worked on the frontend of SaathiBachat, focusing on responsive React.js interfaces and user-friendly experiences.",
