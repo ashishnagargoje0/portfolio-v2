@@ -97,6 +97,16 @@ const experiences = [
 
 const projects = [
   {
+    number: "00",
+    name: "MPSC Edu",
+    category: "EDTECH / EXAM PREPARATION",
+    description:
+      "A web-based learning platform for MPSC aspirants, designed to support competitive exam preparation through a dedicated online experience.",
+    tech: ["Web Development", "EdTech"],
+    link: "https://mpscedu.vercel.app/#home",
+    icon: Landmark,
+  },
+  {
     number: "01",
     name: "Smart Gram Panchayat",
     category: "GOVTECH / FULL STACK",
