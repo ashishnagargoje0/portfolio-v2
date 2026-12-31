@@ -98,12 +98,12 @@ const experiences = [
 const projects = [
   {
     number: "00",
-    name: "MPSC Edu",
-    category: "EDTECH / EXAM PREPARATION",
+    name: "MPSC Edu — Spardha Abhyas",
+    category: "FLAGSHIP / EDTECH / EXAM PREPARATION",
     description:
-      "A web-based learning platform for MPSC aspirants, designed to support competitive exam preparation through a dedicated online experience.",
-    tech: ["Web Development", "EdTech"],
-    link: "https://mpscedu.vercel.app/#home",
+      "An independent bilingual (Marathi and English) learning platform for MPSC and UPSC aspirants. It brings together subject-wise notes, chapter learning, previous-year questions, mock-test practice, constitutional article flashcards, current-affairs revision and progress tools in one student-focused experience.",
+    tech: ["React", "Vite", "JavaScript", "Supabase", "PostgreSQL", "PWA", "Offline-first", "Vercel", "Render"],
+    link: "https://mpscedu.in/",
     icon: Landmark,
   },
   {
