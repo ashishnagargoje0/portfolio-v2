@@ -137,6 +137,16 @@ const projects = [
     icon: Search,
   },
   {
+    number: "11",
+    name: "JobSpy V2",
+    category: "CAREER / JOB DISCOVERY PLATFORM",
+    description:
+      "Built and deployed a full-stack job discovery workspace that aggregates live listings through JobSpy and HiringCafe integrations. Includes keyword and location search, freshers and experienced filters, source selection, saved jobs, search logs and CSV export, with a React/Vite frontend and FastAPI backend.",
+    tech: ["Python", "FastAPI", "JobSpy", "HiringCafe MCP", "React", "Vite", "REST API", "CSV", "Render", "Vercel"],
+    link: "https://jobspy0.vercel.app",
+    icon: Search,
+  },
+  {
     number: "04",
     name: "AI Voice Calling Agent",
     category: "AI / VOICE AUTOMATION",
